@@ -4,7 +4,7 @@ import { ArrowRight, Check, MessageCircle } from "lucide-react";
 import { QuoteButton } from "@/components/sinal-digital/quote/quote-button";
 import { equipment } from "@/data/equipment";
 import { site, whatsappLink, whatsappMessages } from "@/data/site";
-import dataCenter from "@/public/images/hero/data-center.jpg";
+import dataCenter from "@/public/images/hero/data-center.webp";
 
 const trustItems = [
   `Desde ${site.since}`,

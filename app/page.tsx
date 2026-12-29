@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { Benefits } from "@/components/sinal-digital/benefits";
 import { Contact } from "@/components/sinal-digital/contact";
 import { Footer } from "@/components/sinal-digital/footer";
@@ -8,10 +7,6 @@ import { QuoteProvider } from "@/components/sinal-digital/quote/quote-provider";
 import { SolutionsSection } from "@/components/sinal-digital/solutions-section";
 import { ValidationSteps } from "@/components/sinal-digital/validation-steps";
 import { WhatsAppFloatingButton } from "@/components/sinal-digital/whatsapp-floating-button";
-
-export const metadata: Metadata = {
-  alternates: { canonical: "/" }
-};
 
 export default function HomePage() {
   return (

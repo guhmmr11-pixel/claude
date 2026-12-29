@@ -1,10 +1,10 @@
 import type { StaticImageData } from "next/image";
-import desktop from "@/public/images/equipment/desktop.jpg";
-import monitor from "@/public/images/equipment/monitor.jpg";
-import notebook from "@/public/images/equipment/notebook.jpg";
-import projetor from "@/public/images/equipment/projetor.jpg";
-import tablet from "@/public/images/equipment/tablet.jpg";
-import wifi from "@/public/images/equipment/wifi.jpg";
+import desktop from "@/public/images/equipment/desktop.webp";
+import monitor from "@/public/images/equipment/monitor.webp";
+import notebook from "@/public/images/equipment/notebook.webp";
+import projetor from "@/public/images/equipment/projetor.webp";
+import tablet from "@/public/images/equipment/tablet.webp";
+import wifi from "@/public/images/equipment/wifi.webp";
 
 /**
  * Equipamentos em destaque no topo da página. Cada foto abre o painel de cotação

@@ -125,3 +125,17 @@ Validação em cópia limpa do commit (Node v24.22.3, npm 11.19.1):
 | axe-core 4 | 0 violações na home, no modal e no painel de cotação (com erros de validação visíveis), em celular e desktop. |
 
 Peso medido localmente sem compressão: JS 520 KB (155 KB gzip; antes 150 KB), fontes 69 KB, imagens no carregamento inicial 308 KB no desktop e 142 KB no celular (as demais carregam ao rolar). LCP local de cerca de 0,7 s.
+
+## 8. Exportação estática para a Locaweb (29/12/2026)
+
+A hospedagem compartilhada da Locaweb serve arquivos (Apache), sem Node.js. O site passou a ser exportado como estático:
+
+| Mudança | Detalhe |
+| --- | --- |
+| Build | `output: "export"` no `next.config.ts`; `npm run build` gera `out/` e roda `scripts/export-locaweb.mjs` (CSP com hashes, `.htaccess`, limpeza e conferência). `npm run preview` serve `out/` localmente. |
+| App legado | Páginas e APIs movidas de `app/` para `legacy/app/` (código preservado, fora das rotas). `proxy.ts` removido, porque a exportação estática não executa proxy/middleware. `typedRoutes` desligado, porque só o legado o usava. |
+| Imagens | `images.unoptimized: true`, com as fotos convertidas para WebP no tamanho de uso: de 2,7 MB para 668 KB no total. |
+| Metadados | Endereço canônico e URL do Open Graph só entram quando `NEXT_PUBLIC_SITE_URL` é informado no build. |
+| Dependências | Next.js 16.5.3 e `eslint-config-next` 16.5.3; `npm audit fix` em dependências de desenvolvimento. |
+
+Validação: `npm run typecheck`, `npm run lint` e `npm run build` passaram (Node 22). O site exportado, servido por Apache 2.4.58 com os `.htaccess` gerados, passou nas 125 verificações de `qa/landing.cjs`. Os detalhes de segurança estão em `docs/SEGURANCA.md`.

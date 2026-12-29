@@ -8,12 +8,12 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { StaticImageData } from "next/image";
-import arCondicionado from "@/public/images/solutions/ar-condicionado.jpg";
-import audioVideo from "@/public/images/solutions/audio-video.jpg";
-import automacaoSeguranca from "@/public/images/solutions/automacao-seguranca.jpg";
-import computacaoImagem from "@/public/images/solutions/computacao-imagem.jpg";
-import infraestruturaConectividade from "@/public/images/solutions/infraestrutura-conectividade.jpg";
-import servicosSolucoesDigitais from "@/public/images/solutions/servicos-solucoes-digitais.jpg";
+import arCondicionado from "@/public/images/solutions/ar-condicionado.webp";
+import audioVideo from "@/public/images/solutions/audio-video.webp";
+import automacaoSeguranca from "@/public/images/solutions/automacao-seguranca.webp";
+import computacaoImagem from "@/public/images/solutions/computacao-imagem.webp";
+import infraestruturaConectividade from "@/public/images/solutions/infraestrutura-conectividade.webp";
+import servicosSolucoesDigitais from "@/public/images/solutions/servicos-solucoes-digitais.webp";
 
 /**
  * Foto da família de soluções (arquivos em `public/images/solutions/`).

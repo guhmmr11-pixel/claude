@@ -16,8 +16,8 @@ No Windows, use `npm.cmd ci` e `npm.cmd run dev` se o PowerShell bloquear `npm.p
 | Script | Uso |
 | --- | --- |
 | `npm run dev` | Servidor de desenvolvimento. |
-| `npm run build` | Build de produção (o mesmo comando da Vercel). |
-| `npm run start` | Serve o build de produção localmente. |
+| `npm run build` | Gera o site estático em `out/`, com os `.htaccess` da Locaweb (segurança, cache, 404). |
+| `npm run preview` | Abre a pasta `out/` em `http://localhost:4173` para conferir antes de publicar. |
 | `npm run lint` | ESLint 9 com `eslint-config-next` (o `next lint` foi removido no Next.js 16). |
 | `npm run typecheck` | Gera os tipos de rota (`next typegen`) e roda `tsc --noEmit`. |
 | `node qa/landing.cjs <url>` | Roteiro de QA no navegador (viewports, âncoras, modal, links, mailing, rotas). Requer Playwright: `npm install --no-save playwright && npx playwright install chromium`. |
@@ -62,10 +62,11 @@ O ponto de integração futura (API, Formspree, EmailJS, Google Sheets ou CRM) e
 
 ## App legado no mesmo repositório
 
-O projeto nasceu da base de um app de Business English. O código continua aqui (`app/learn`, `app/chat`, `app/news-lab`, `app/speaking`, `app/dictionary`, `app/review`, `app/api/*`, componentes e dados correspondentes). Na implantação institucional, `proxy.ts` responde 404 para essas rotas. Para reativá-las num ambiente separado, defina `ENABLE_LEGACY_APP=true`. Nenhuma chave de IA está conectada ao site. A documentação original do app está em [docs/legacy/FLUENCY-WEALTH-README.md](docs/legacy/FLUENCY-WEALTH-README.md).
+O projeto nasceu da base de um app de Business English. As páginas e APIs desse app estão guardadas em `legacy/app/`, fora das rotas: não entram no site exportado e respondem 404. Componentes e dados correspondentes continuam em `components/` e `data/`, sem ser carregados pela landing. Nenhuma chave de IA está conectada ao site. A documentação original do app está em [docs/legacy/FLUENCY-WEALTH-README.md](docs/legacy/FLUENCY-WEALTH-README.md).
 
 ## Documentação
 
 - [docs/DIAGNOSTICO.md](docs/DIAGNOSTICO.md): diagnóstico do snapshot, atualização de dependências e resultados de validação.
-- [docs/PUBLICACAO.md](docs/PUBLICACAO.md): passo a passo de publicação na Vercel e verificação do link público.
+- [docs/PUBLICACAO.md](docs/PUBLICACAO.md): passo a passo de publicação na Locaweb (FTP, SSL, HTTPS) e conferência no ar.
+- [docs/SEGURANCA.md](docs/SEGURANCA.md): varredura de segurança e proteções do site publicado.
 - [docs/ASSETS.md](docs/ASSETS.md): como adicionar logotipo oficial e fotos.

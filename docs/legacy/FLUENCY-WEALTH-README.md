@@ -1,4 +1,4 @@
-> Documento preservado do app legado de Business English (Fluency Wealth MVP), cujo código continua neste repositório. As rotas desse app ficam desativadas na implantação institucional da Sinal Digital (ver `proxy.ts` e `docs/PUBLICACAO.md`).
+> Documento preservado do app legado de Business English (Fluency Wealth MVP), cujo código continua neste repositório. As páginas e APIs desse app foram movidas para `legacy/app/`, fora das rotas do site institucional da Sinal Digital (que é exportado como site estático). Para reativá-lo, mova essas pastas de volta para `app/` num projeto separado com servidor Node.
 
 # Fluency Wealth MVP v1
 

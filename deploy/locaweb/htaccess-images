@@ -1,0 +1,4 @@
+# Fotos: cache de 7 dias (trocar uma foto pelo mesmo nome aparece em até uma semana).
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, max-age=604800"
+</IfModule>

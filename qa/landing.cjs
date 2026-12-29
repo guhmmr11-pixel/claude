@@ -1,6 +1,6 @@
 // Roteiro automatizado de QA da landing Sinal Digital (Playwright + Chromium).
 // Uso: node qa/landing.cjs [baseUrl] [pastaDeCapturas]
-// Exemplo local:   npm run build && npm run start   (em outro terminal)  node qa/landing.cjs http://localhost:3000/
+// Exemplo local:   npm run build && npm run preview   (em outro terminal)  node qa/landing.cjs http://localhost:4173/
 // Exemplo público: node qa/landing.cjs https://<dominio-de-producao>/
 // Requer Playwright: npm install --no-save playwright && npx playwright install chromium
 const { chromium } = require('playwright');
@@ -9,7 +9,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 
-const BASE = (process.argv[2] || 'http://localhost:3000/').replace(/\/?$/, '/');
+const BASE = (process.argv[2] || 'http://localhost:4173/').replace(/\/?$/, '/');
 const SHOTS = process.argv[3] || fs.mkdtempSync(path.join(os.tmpdir(), 'sinal-qa-'));
 const WA = '5511999015519';
 const EMAIL = 'decio@sinaldig.com.br';

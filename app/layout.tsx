@@ -23,16 +23,12 @@ const title = "Sinal Digital | Tecnologia, infraestrutura e conectividade para e
 const description =
   "A Sinal Digital fornece equipamentos e serviços de tecnologia para empresas: computadores, áudio e vídeo, redes, climatização e segurança, com faturamento direto pelo fabricante ou distribuidor e atendimento consultivo desde 2011.";
 
-function resolveSiteUrl() {
-  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL;
-  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
-    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
-  }
-  return "http://localhost:3000";
-}
+// Domínio definitivo, informado no build (ex.: NEXT_PUBLIC_SITE_URL=https://www.exemplo.com.br).
+// Sem ele, o site funciona normalmente, só sem endereço canônico e sem URL absoluta no Open Graph.
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
 
 export const metadata: Metadata = {
-  metadataBase: new URL(resolveSiteUrl()),
+  ...(siteUrl ? { metadataBase: new URL(siteUrl), alternates: { canonical: "/" } } : {}),
   title,
   description,
   applicationName: "Sinal Digital",
@@ -42,7 +38,7 @@ export const metadata: Metadata = {
     siteName: "Sinal Digital",
     title,
     description,
-    url: "/"
+    ...(siteUrl ? { url: "/" } : {})
   }
 };
 
