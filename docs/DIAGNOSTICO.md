@@ -139,3 +139,16 @@ A hospedagem compartilhada da Locaweb serve arquivos (Apache), sem Node.js. O si
 | Dependências | Next.js 16.5.3 e `eslint-config-next` 16.5.3; `npm audit fix` em dependências de desenvolvimento. |
 
 Validação: `npm run typecheck`, `npm run lint` e `npm run build` passaram (Node 22). O site exportado, servido por Apache 2.4.58 com os `.htaccess` gerados, passou nas 125 verificações de `qa/landing.cjs`. Os detalhes de segurança estão em `docs/SEGURANCA.md`.
+
+## 9. Publicação verificada (29/12/2026)
+
+Site enviado por FTP para `public_html` na Hospedagem de Sites da Locaweb e verificado de fora, sem login:
+
+| Item | Resultado |
+| --- | --- |
+| Endereços | `https://sinaldig.com.br` e `https://www.sinaldig.com.br` respondem 200 com certificado SSL válido. |
+| Servidor | Locaweb com nginx na frente do Apache; os `.htaccess` são aplicados (CSP, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, COOP, gzip, cache). |
+| Caminhos protegidos | `/learn`, `/api/teacher` (GET e POST), `/.env` e `/images/` respondem 404; `/.htaccess` responde 403. |
+| QA | `node qa/landing.cjs https://sinaldig.com.br/`: 124 verificações ok no navegador; a de POST em `/api/teacher` falhou só pelo ambiente de teste (requisição fora do proxy) e foi confirmada com `curl` (404). CSP: nenhuma violação no uso normal e scripts injetados bloqueados. |
+
+Pendências: ligar o redirecionamento HTTPS/HSTS no `.htaccess` (passo 5 de `docs/PUBLICACAO.md`) e escolher o endereço principal (com ou sem `www`) para o canônico.
